@@ -33,6 +33,7 @@ it.
 - [Starship](extras/starship/README.md)
 - [Sublime Text](extras/sublime/README.md)
 - [Zed](extras/zed/README.md)
+- [zsh](extras/zsh/README.md) (zsh-syntax-highlighting and other plugins)
 
 To support another one, see [Adding an application](#adding-an-application).
 

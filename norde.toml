@@ -53,6 +53,9 @@ path = "extras/bat/{name}.tmTheme"
 [formats.zed]
 path = "extras/zed/themes/norde.json"
 
+[formats.zsh]
+path = "extras/zsh/{slug}.zsh"
+
 # ---------------------------------------------------------------------------
 # Shared palette
 #

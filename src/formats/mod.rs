@@ -19,6 +19,7 @@ mod sublime;
 mod textmate;
 mod tmtheme;
 mod zed;
+mod zsh;
 
 /// Renders themes in one output format.
 pub trait Renderer: Sync {
@@ -43,6 +44,7 @@ pub static ALL: &[&dyn Renderer] = &[
     &tmtheme::TmTheme,
     &eza::Eza,
     &fish::Fish,
+    &zsh::Zsh,
     &lsd::Lsd,
     &ls_colors::LsColors,
 ];
