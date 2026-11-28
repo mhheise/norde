@@ -4,6 +4,10 @@
 # zsh-history-substring-search, and completion lists. Source it before or
 # after the plugins.
 
+# The line editor: the selected region (vi visual mode), incremental
+# search matches, and pasted text.
+zle_highlight=(region:bg=#445A77 special:standout suffix:bold isearch:bg=#413537,underline paste:bg=#445A77)
+
 # zsh-syntax-highlighting
 typeset -gA ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[default]='none'
@@ -38,6 +42,13 @@ ZSH_HIGHLIGHT_STYLES[redirection]='fg=#B48EAD'
 ZSH_HIGHLIGHT_STYLES[comment]='fg=#8E929C'
 ZSH_HIGHLIGHT_STYLES[named-fd]='none'
 ZSH_HIGHLIGHT_STYLES[numeric-fd]='none'
+ZSH_HIGHLIGHT_STYLES[bracket-error]='fg=#BF616A,bold'
+ZSH_HIGHLIGHT_STYLES[bracket-level-1]='fg=#88C0D0,bold'
+ZSH_HIGHLIGHT_STYLES[bracket-level-2]='fg=#A3BE8C,bold'
+ZSH_HIGHLIGHT_STYLES[bracket-level-3]='fg=#B48EAD,bold'
+ZSH_HIGHLIGHT_STYLES[bracket-level-4]='fg=#EBCB8B,bold'
+ZSH_HIGHLIGHT_STYLES[bracket-level-5]='fg=#D08770,bold'
+ZSH_HIGHLIGHT_STYLES[cursor-matchingbracket]='bg=#445A77'
 
 # zsh-autosuggestions
 typeset -g ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#78849B'

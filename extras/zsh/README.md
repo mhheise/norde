@@ -1,11 +1,14 @@
 # Norde for zsh
 
-Colors for the plugins most zsh setups use, one sourceable snippet per Norde
-variant. See the [main README](../../README.md) for the palette and how the
-themes are generated.
+Colors for zsh's line editor and the plugins most zsh setups use, one sourceable
+snippet per Norde variant. See the [main README](../../README.md) for the
+palette and how the themes are generated.
 
+- zsh's line editor: the selected region (vi visual mode), search matches, and
+  pasted text, on the selection color
 - [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting):
-  the command line as you type, matching the [fish theme](../fish/README.md)
+  the command line as you type, matching the [fish theme](../fish/README.md),
+  plus nested brackets if you enable its `brackets` highlighter
 - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions):
   suggestions in the placeholder color
 - [zsh-history-substring-search](https://github.com/zsh-users/zsh-history-substring-search):
@@ -35,8 +38,16 @@ loaded automatically:
 cp extras/zsh/norde.zsh "$ZSH_CUSTOM/"
 ```
 
-Remove any `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE` or `ZSH_HIGHLIGHT_STYLES` lines
-from `~/.zshrc` that come after it, since they would override these colors.
+Remove any `zle_highlight`, `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE`, or
+`ZSH_HIGHLIGHT_STYLES` lines from `~/.zshrc` that come after it, since they
+would override these colors.
+
+To color brackets by nesting level, enable zsh-syntax-highlighting's `brackets`
+highlighter:
+
+```sh
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
+```
 
 ## Customize
 

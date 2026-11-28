@@ -1,5 +1,5 @@
-//! zsh plugin colors: zsh-syntax-highlighting, zsh-autosuggestions,
-//! zsh-history-substring-search, and completion lists
+//! zsh colors: the line editor's own highlighting, zsh-syntax-highlighting,
+//! zsh-autosuggestions, zsh-history-substring-search, and completion lists
 //!
 //! See: <https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md>
 //!
@@ -49,6 +49,15 @@ impl Renderer for Zsh {
             v.name
         );
 
+        let selection = ui.surface.selection.hex_rgb();
+        writeln!(
+            out,
+            "\n# The line editor: the selected region (vi visual mode), incremental\n\
+             # search matches, and pasted text.\n\
+             zle_highlight=(region:bg={selection} special:standout suffix:bold \
+             isearch:bg={},underline paste:bg={selection})",
+            ui.surface.search_match.hex_rgb()
+        )?;
         writeln!(
             out,
             "\n# zsh-syntax-highlighting\ntypeset -gA ZSH_HIGHLIGHT_STYLES"
@@ -92,6 +101,18 @@ impl Renderer for Zsh {
             ("comment", role(&x.comment)),
             ("named-fd", "none".into()),
             ("numeric-fd", "none".into()),
+            // The brackets highlighter, if enabled: nesting levels cycle
+            // through the syntax hues.
+            ("bracket-error", format!("{},bold", fg(ui.status.error))),
+            ("bracket-level-1", format!("{},bold", fg(x.keyword.color))),
+            ("bracket-level-2", format!("{},bold", fg(x.ty.color))),
+            ("bracket-level-3", format!("{},bold", fg(x.constant.color))),
+            ("bracket-level-4", format!("{},bold", fg(x.function.color))),
+            ("bracket-level-5", format!("{},bold", fg(x.string.color))),
+            (
+                "cursor-matchingbracket",
+                format!("bg={}", ui.surface.selection.hex_rgb()),
+            ),
         ];
         for (key, style) in styles {
             writeln!(out, "ZSH_HIGHLIGHT_STYLES[{key}]='{style}'")?;
@@ -136,7 +157,10 @@ mod tests {
         let family = Family::load(&spec).unwrap();
         for v in &family.variants {
             let out = Zsh.render(&family, std::slice::from_ref(v)).unwrap();
-            for line in out.lines().filter(|l| !l.starts_with('#')) {
+            for line in out
+                .lines()
+                .filter(|l| !l.starts_with('#') && !l.starts_with("zle_highlight"))
+            {
                 let Some((_, rest)) = line.split_once("='") else {
                     continue;
                 };
