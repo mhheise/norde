@@ -31,6 +31,7 @@ it.
 - [Helix](extras/helix/README.md)
 - [`LS_COLORS`](extras/ls-colors/README.md) (GNU `ls`, fd, tree, and others)
 - [lsd](extras/lsd/README.md)
+- [Oh My Posh](extras/oh-my-posh/README.md)
 - [Starship](extras/starship/README.md)
 - [Sublime Text](extras/sublime/README.md)
 - [Zed](extras/zed/README.md)

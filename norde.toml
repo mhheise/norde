@@ -41,6 +41,9 @@ path = "extras/ls-colors/{slug}.sh"
 [formats.lsd]
 path = "extras/lsd/{slug}/colors.yaml"
 
+[formats.omp]
+path = "extras/oh-my-posh/norde.omp.json"
+
 [formats.preview]
 path = "preview.html"
 

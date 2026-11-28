@@ -1,0 +1,205 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "palette": {
+    "os": "#B48EAD",
+    "directory": "#D08770",
+    "git": "#EBCB8B",
+    "language": "#A3BE8C",
+    "environment": "#88C0D0",
+    "time": "#D8DEE9",
+    "segment_text": "#1D2129",
+    "success": "#A3BE8C",
+    "error": "#BF616A",
+    "replace": "#B48EAD",
+    "visual": "#EBCB8B"
+  },
+  "palettes": {
+    "template": "{{ .Env.NORDE_VARIANT }}",
+    "list": {
+      "norde": {
+        "os": "#B48EAD",
+        "directory": "#D08770",
+        "git": "#EBCB8B",
+        "language": "#A3BE8C",
+        "environment": "#88C0D0",
+        "time": "#D8DEE9",
+        "segment_text": "#1D2129",
+        "success": "#A3BE8C",
+        "error": "#BF616A",
+        "replace": "#B48EAD",
+        "visual": "#EBCB8B"
+      },
+      "norde_light": {
+        "os": "#9B3F8A",
+        "directory": "#B95231",
+        "git": "#8B6518",
+        "language": "#3F641F",
+        "environment": "#2C7083",
+        "time": "#3B4252",
+        "segment_text": "#F4F6FB",
+        "success": "#3F641F",
+        "error": "#C03845",
+        "replace": "#9B3F8A",
+        "visual": "#8B6518"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "",
+          "foreground": "p:segment_text",
+          "background": "p:os",
+          "template": "{{ .Icon }} {{ .UserName }} "
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:directory",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 3
+          },
+          "template": " {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:git",
+          "options": {
+            "fetch_status": true,
+            "branch_icon": " "
+          },
+          "template": " {{ .HEAD }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }}{{ if .Staging.Changed }} {{ .Staging.String }}{{ end }} "
+        },
+        {
+          "type": "node",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "bun",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "rust",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "go",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "php",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "java",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "kotlin",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "haskell",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "python",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:language",
+          "template": "  {{ .Full }}{{ if .Venv }} ({{ .Venv }}){{ end }} "
+        },
+        {
+          "type": "docker",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:segment_text",
+          "background": "p:environment",
+          "template": "  {{ .Context }} "
+        },
+        {
+          "type": "time",
+          "style": "diamond",
+          "trailing_diamond": "",
+          "foreground": "p:segment_text",
+          "background": "p:time",
+          "options": {
+            "time_format": "15:04"
+          },
+          "template": "  {{ .CurrentDate | date .Format }} "
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "p:time",
+          "options": {
+            "threshold": 2000
+          },
+          "template": " in {{ .FormattedMs }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:success",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:error{{ end }}"
+          ],
+          "template": "❯"
+        }
+      ]
+    }
+  ]
+}

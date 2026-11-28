@@ -14,6 +14,7 @@ mod helix;
 mod listing;
 mod ls_colors;
 mod lsd;
+mod omp;
 mod preview;
 mod starship;
 mod sublime;
@@ -47,6 +48,7 @@ pub static ALL: &[&dyn Renderer] = &[
     &fish::Fish,
     &zsh::Zsh,
     &fsh::Fsh,
+    &omp::Omp,
     &lsd::Lsd,
     &ls_colors::LsColors,
 ];

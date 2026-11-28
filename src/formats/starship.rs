@@ -52,7 +52,7 @@ impl Renderer for Starship {
 /// Segment backgrounds are syntax hues, which the spec already keeps at WCAG-AA
 /// contrast against the editor background, so `segment_text` (that background)
 /// stays readable on every segment.
-fn palette(v: &Variant) -> [(&'static str, Color); 11] {
+pub(super) fn palette(v: &Variant) -> [(&'static str, Color); 11] {
     let (x, ui) = (&v.syntax, &v.ui);
     [
         ("os", x.constant.color),
