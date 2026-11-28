@@ -16,7 +16,9 @@ palette and how the themes are generated.
 - Completion lists, colored like `ls` when
   [`LS_COLORS`](../ls-colors/README.md) is set
 
-For a prompt, see [Starship](../starship/README.md).
+Using [fast-syntax-highlighting](../fast-syntax-highlighting/README.md)
+instead? It has its own theme. For a prompt, see
+[Starship](../starship/README.md).
 
 zsh can't detect the terminal's light or dark mode, so pick the variant to
 source. Its highlighting has no italics, so comments are muted but upright.

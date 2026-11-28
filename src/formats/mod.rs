@@ -8,6 +8,7 @@ use crate::theme::{Family, Variant};
 
 mod eza;
 mod fish;
+mod fsh;
 mod ghostty;
 mod helix;
 mod listing;
@@ -45,6 +46,7 @@ pub static ALL: &[&dyn Renderer] = &[
     &eza::Eza,
     &fish::Fish,
     &zsh::Zsh,
+    &fsh::Fsh,
     &lsd::Lsd,
     &ls_colors::LsColors,
 ];

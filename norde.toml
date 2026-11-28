@@ -26,6 +26,9 @@ path = "extras/eza/{slug}/theme.yml"
 [formats.fish]
 path = "extras/fish/norde.theme"
 
+[formats.fsh]
+path = "extras/fast-syntax-highlighting/{slug}.ini"
+
 [formats.ghostty]
 path = "extras/ghostty/{name}"
 

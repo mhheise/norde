@@ -25,6 +25,7 @@ it.
 
 - [bat and delta](extras/bat/README.md)
 - [eza](extras/eza/README.md)
+- [fast-syntax-highlighting](extras/fast-syntax-highlighting/README.md) (zsh)
 - [fish](extras/fish/README.md)
 - [Ghostty](extras/ghostty/README.md)
 - [Helix](extras/helix/README.md)
