@@ -37,6 +37,11 @@ $character"""
 
 palette = 'norde'
 
+# How long starship may scan the current folder to pick the language
+# segments. The default, 30 ms, runs out in large folders such as the
+# home folder, and starship prints a warning.
+scan_timeout = 100
+
 [os]
 disabled = false
 style = "bg:os fg:segment_text"
